@@ -212,5 +212,5 @@ export const education = [
 
 export const certifications = [
   { name: "AWS Certified Solutions Architect – Associate", detail: "Expires Dec 2028" },
-  { name: "AWS Certified Cloud Practitioner", detail: "Expires May 2028" },
+  { name: "AWS Certified Cloud Practitioner", detail: "Expires Dec 2028" },
 ];
