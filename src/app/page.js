@@ -1,4 +1,4 @@
-import Arrowheads from "./components/Arrowheads";
+import CareerGraph from "./components/CareerGraph";
 import Header from "./components/Header";
 import HeroDiagram from "./components/HeroDiagram";
 import Job from "./components/Job";
@@ -14,18 +14,22 @@ import {
 } from "./content";
 
 const container = "mx-auto max-w-[77rem] px-5 sm:px-8";
+const links = [
+  { label: "View resume", href: profile.resume },
+  { label: "GitHub", href: profile.github },
+  { label: "LinkedIn", href: profile.linkedin },
+];
 const row = "gap-x-12 py-2.5 lg:grid lg:grid-cols-[17rem_1fr]";
 
 export default function Home() {
   return (
     <div id="top">
-      <Arrowheads />
       <div className="blueprint bg-hero text-white">
         <div className={container}>
           <Header />
           <div className="grid items-center gap-x-14 gap-y-12 pb-16 pt-6 lg:grid-cols-[1fr_1.05fr] lg:pb-24 lg:pt-14">
             <div>
-              <h1 className="wide text-[2.3rem] font-semibold leading-[1.07] tracking-tight sm:text-5xl xl:text-[3.4rem]">
+              <h1 className="wide [text-wrap:balance] text-[2.3rem] font-semibold leading-[1.07] tracking-tight sm:text-5xl xl:text-[3.4rem]">
                 {profile.headline}
               </h1>
               <p className="mt-6 max-w-[46ch] text-lg text-[#dfe8ff]">{profile.intro}</p>
@@ -36,11 +40,7 @@ export default function Home() {
                 >
                   Email me
                 </a>
-                {[
-                  { label: "View resume", href: profile.resume },
-                  { label: "GitHub", href: profile.github },
-                  { label: "LinkedIn", href: profile.linkedin },
-                ].map(({ label, href }) => (
+                {links.map(({ label, href }) => (
                   <a
                     key={href}
                     href={href}
@@ -58,27 +58,32 @@ export default function Home() {
 
       <main className={`${container} pb-20`}>
         <Section id="experience" title="Experience">
+          <CareerGraph jobs={experience} />
           <ol>
-            {experience.map((job) => (
-              <Job key={`${job.company} ${job.title}`} {...job} />
+            {experience.map((job, i) => (
+              <Job key={job.dates} id={`job-${i + 1}`} {...job} />
             ))}
           </ol>
         </Section>
 
         <Section id="projects" title="Projects">
           <ul className="grid gap-x-12 gap-y-14 md:grid-cols-2">
-            {projects.map((project) => (
-              <ProjectItem key={project.title} {...project} />
+            {projects.map((project, i) => (
+              <ProjectItem key={project.title} featured={i === 0} {...project} />
             ))}
           </ul>
         </Section>
 
         <Section id="skills" title="Skills">
-          <dl>
-            {skills.map(({ group, items }) => (
-              <div key={group} className={row}>
+          <dl className="stack">
+            {skills.map(({ group, area, items }) => (
+              <div
+                key={group}
+                style={{ "--area": area }}
+                className="rounded border border-accent bg-panel p-5"
+              >
                 <dt className="font-semibold">{group}</dt>
-                <dd>{items}</dd>
+                <dd className="mt-1.5 font-mono text-sm leading-relaxed">{items}</dd>
               </div>
             ))}
           </dl>
@@ -105,19 +110,36 @@ export default function Home() {
             ))}
           </ul>
         </Section>
+      </main>
 
-        <Section id="contact" title="Contact">
-          <p>Have a question or want to say hi? Email is the best way to reach me.</p>
-          <p className="mt-3">
+      <footer id="contact" className="blueprint bg-hero text-white">
+        <div className={`${container} py-16 lg:py-24`}>
+          <h2 className="wide [text-wrap:balance] text-3xl font-semibold tracking-tight sm:text-5xl">
+            Have a question or want to say hi?
+          </h2>
+          <p className="mt-5 text-lg text-[#dfe8ff]">Email is the best way to reach me.</p>
+          <p className="mt-6">
             <a
               href={`mailto:${profile.email}`}
-              className="inline-block break-all py-1 text-xl font-semibold text-accent underline underline-offset-4 hover:decoration-2 sm:text-2xl"
+              className="inline-block break-all py-1 text-xl font-semibold underline underline-offset-[6px] hover:decoration-2 sm:text-3xl"
             >
               {profile.email}
             </a>
           </p>
-        </Section>
-      </main>
+          <ul className="mt-6 flex flex-wrap gap-x-7">
+            {links.map(({ label, href }) => (
+              <li key={href}>
+                <a
+                  href={href}
+                  className="inline-block py-2 underline underline-offset-4 hover:decoration-2"
+                >
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </footer>
     </div>
   );
 }

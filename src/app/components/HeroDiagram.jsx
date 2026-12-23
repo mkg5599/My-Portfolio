@@ -46,6 +46,21 @@ const Label = ({ x, y, children }) => (
 
 const HeroDiagram = () => (
   <figure>
+    <svg width="0" height="0" className="absolute" aria-hidden="true">
+      <defs>
+        <marker
+          id="arrow-hero"
+          viewBox="0 0 8 8"
+          refX="7"
+          refY="4"
+          markerWidth="8"
+          markerHeight="8"
+          orient="auto"
+        >
+          <path d="M0 0L8 4L0 8z" fill="#ffffff" />
+        </marker>
+      </defs>
+    </svg>
     <div
       role="img"
       aria-label="Diagram: the browser sends voice or text to the agent loop, which calls Gemini and runs tools on an MCP server. The server searches the product catalog, which uses Gemini embeddings."

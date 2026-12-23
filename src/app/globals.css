@@ -47,6 +47,27 @@
   background-size: 32px 32px;
 }
 
+/* The skills section, drawn as the layers of a system. */
+.stack {
+  display: grid;
+  gap: 0.75rem;
+}
+
+@media (min-width: 1024px) {
+  .stack {
+    grid-template-columns: 1fr 1fr 15rem;
+    grid-template-areas:
+      "front front lang"
+      "back ai lang"
+      "data data test"
+      "cloud cloud test";
+  }
+
+  .stack > * {
+    grid-area: var(--area);
+  }
+}
+
 /* A request travelling through the hero diagram. */
 .packet {
   opacity: 0;

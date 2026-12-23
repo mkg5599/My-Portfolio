@@ -13,7 +13,8 @@ export const profile = {
 };
 
 // "results" are the figures shown beside a job, and "diagram" is the system it describes:
-// each inner list is one step, drawn from left to right.
+// each inner list is one step, drawn from left to right. "branch" places the job on the
+// career graph: months are [year, month], and lanes count down from the top (0 is the main line).
 export const experience = [
   {
     title: "Software Engineer, Data & AI",
@@ -21,6 +22,7 @@ export const experience = [
     location: "Corvallis, Oregon",
     dates: "Jul 2025 – Present",
     color: "teal",
+    branch: { start: [2025, 7], lane: -2, note: "Intern, then full-time" },
     results: [
       { value: "60%", label: "less manual data entry" },
       { value: "40%", label: "less manual review" },
@@ -41,6 +43,7 @@ export const experience = [
     location: "Remote",
     dates: "Jan 2026 – Sep 2026",
     color: "pink",
+    branch: { start: [2026, 1], end: [2026, 9], lane: -1 },
     points: [
       "Wrote and reviewed Python, JavaScript and TypeScript code used to train and evaluate AI models.",
       "Ranked model responses for accuracy, safety and reasoning, with written justifications, and wrote red-team prompts.",
@@ -52,6 +55,7 @@ export const experience = [
     location: "Corvallis, Oregon",
     dates: "Sep 2023 – Dec 2025",
     color: "orange",
+    branch: { start: [2023, 9], end: [2025, 12], lane: 2, note: "Software Developer, with a master's" },
     results: [
       { value: "1,000+", label: "SpeedScore users" },
       { value: "1,000+", label: "chatbot queries a day" },
@@ -71,6 +75,7 @@ export const experience = [
     location: "Corvallis, Oregon",
     dates: "Dec 2024 – Dec 2025",
     color: "gold",
+    branch: { start: [2024, 12], end: [2025, 12], lane: 1, name: "Teaching Assistant" },
     points: [
       "Supported Introduction to Databases and Human-Computer Interaction: held office hours, graded projects and helped students with SQL and ER modeling.",
     ],
@@ -81,6 +86,7 @@ export const experience = [
     location: "Gurugram, India",
     dates: "Nov 2020 – Aug 2023",
     color: "blue",
+    branch: { start: [2020, 11], end: [2023, 8], lane: 0, note: "Led a team of 15" },
     results: [
       { value: "1M+", label: "platform users" },
       { value: "99.9%", label: "uptime" },
@@ -112,7 +118,7 @@ export const projects = [
     title: "SpeedScore",
     description:
       "An app for speedgolfers to log rounds hole by hole, explore course maps and follow other players. I contributed to the MERN web app, then built the iOS and Android app for my master's project, with biometric login and offline request queueing.",
-    diagram: [["iOS", "Android", "Web"], ["Express API"], ["MongoDB"]],
+    image: "/images/projects/speedscore.png",
     tech: ["React Native", "Expo", "TypeScript", "Redux Toolkit", "Node.js", "MongoDB"],
     live: "https://www.speedscore.org/",
     code: "https://github.com/mkg5599/SpeedScore",
@@ -121,7 +127,7 @@ export const projects = [
     title: "Freedo Rental Services",
     description:
       "A two-wheeler rental platform for India with a website, a mobile app and an admin interface, including location tracking and secure payments. I led the team of 15 that built it at Q3 Technologies. The app has passed 1M downloads on the Play Store.",
-    diagram: [["Website", "Mobile app", "Admin"], ["Node.js API"], ["PostgreSQL"]],
+    image: "/images/projects/freedo.png",
     tech: ["React", "Redux", "Node.js", "Express", "PostgreSQL", "AWS"],
     live: "https://freedo.rentals/",
     code: "https://github.com/mkg5599/Freedo-Rental-Services",
@@ -160,37 +166,44 @@ export const projects = [
   },
 ];
 
+// "area" is the block's place in the stack drawing, laid out in globals.css.
 export const skills = [
   {
-    group: "Languages",
-    items: "Python, TypeScript, JavaScript, Java, Go, C++, C, C#, PHP, SQL",
-  },
-  {
     group: "Frontend and mobile",
-    items:
-      "React, Next.js, React Native, Expo, Redux Toolkit, Tailwind CSS, Angular, three.js",
+    area: "front",
+    items: "React, Next.js, React Native, Expo, Redux Toolkit, Tailwind CSS, Angular, three.js",
   },
   {
     group: "Backend",
+    area: "back",
     items:
       "Node.js, Express, FastAPI, Spring Boot, NestJS, GraphQL, REST, RabbitMQ, Apache Kafka",
   },
   {
     group: "AI and machine learning",
+    area: "ai",
     items:
       "RAG, Model Context Protocol, LangChain, Gemini, OpenAI, Pinecone, PyTorch, TensorFlow, scikit-learn",
   },
   {
     group: "Data",
+    area: "data",
     items: "PostgreSQL, MongoDB, Redis, MySQL, DynamoDB, Firebase, pandas",
   },
   {
     group: "Cloud and DevOps",
+    area: "cloud",
     items:
       "AWS, Docker, Kubernetes, Terraform, Ansible, NGINX, GitHub Actions, GitLab CI/CD, Vercel",
   },
   {
+    group: "Languages",
+    area: "lang",
+    items: "Python, TypeScript, JavaScript, Java, Go, C++, C, C#, PHP, SQL",
+  },
+  {
     group: "Testing",
+    area: "test",
     items: "Jest, Playwright, Cypress, React Testing Library, Detox, pytest",
   },
 ];

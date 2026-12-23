@@ -21,7 +21,11 @@ function acrossLayout(steps) {
   });
   const path = (a, b) => {
     const start = a.x + a.width;
-    return `M${start} ${a.y + BOX / 2}H${(start + b.x) / 2}V${b.y + BOX / 2}H${b.x - 1}`;
+    const y = b.y + BOX / 2;
+    return {
+      line: `M${start} ${a.y + BOX / 2}H${(start + b.x) / 2}V${y}H${b.x - 6}`,
+      head: `M${b.x - 9} ${y - 4.5}L${b.x - 1} ${y}L${b.x - 9} ${y + 4.5}z`,
+    };
   };
   return { boxes, path, width: x - gap + 1, height };
 }
@@ -43,7 +47,11 @@ function downLayout(steps) {
   });
   const path = (a, b) => {
     const start = a.y + BOX;
-    return `M${a.x + a.width / 2} ${start}V${(start + b.y) / 2}H${b.x + b.width / 2}V${b.y - 1}`;
+    const x = b.x + b.width / 2;
+    return {
+      line: `M${a.x + a.width / 2} ${start}V${(start + b.y) / 2}H${x}V${b.y - 6}`,
+      head: `M${x - 4.5} ${b.y - 9}L${x} ${b.y - 1}L${x + 4.5} ${b.y - 9}z`,
+    };
   };
   return { boxes, path, width, height: steps.length * (BOX + gap) - gap };
 }
@@ -59,15 +67,15 @@ const Drawing = ({ layout, className }) => {
     >
       {boxes.slice(0, -1).flatMap((step, i) =>
         step.flatMap((from) =>
-          boxes[i + 1].map((to) => (
-            <path
-              key={`${from.name} ${to.name}`}
-              d={path(from, to)}
-              className="fill-none stroke-accent"
-              strokeWidth="1.3"
-              markerEnd="url(#arrow)"
-            />
-          ))
+          boxes[i + 1].map((to) => {
+            const { line, head } = path(from, to);
+            return (
+              <g key={`${from.name} ${to.name}`}>
+                <path d={line} fill="none" stroke="currentColor" strokeWidth="1.3" />
+                <path d={head} fill="currentColor" />
+              </g>
+            );
+          })
         )
       )}
       {boxes.flat().map((box) => (
@@ -78,7 +86,8 @@ const Drawing = ({ layout, className }) => {
             width={box.width}
             height={BOX}
             rx="2"
-            className="fill-node stroke-accent"
+            className="fill-node"
+            stroke="currentColor"
             strokeWidth="1.3"
           />
           <text
@@ -95,11 +104,12 @@ const Drawing = ({ layout, className }) => {
   );
 };
 
+// Lines take the text color, so a parent can recolor the drawing.
 const Diagram = ({ steps, className = "" }) => (
   <div
     role="img"
     aria-label={`Diagram: ${steps.map((step) => step.join(", ")).join(" to ")}`}
-    className={`flex items-center justify-center rounded bg-panel p-5 ${className}`}
+    className={`flex items-center justify-center rounded bg-panel p-5 text-accent ${className}`}
   >
     <Drawing layout={acrossLayout(steps)} className="hidden w-full sm:block" />
     <Drawing layout={downLayout(steps)} className="w-full sm:hidden" />

@@ -1,9 +1,10 @@
 import Diagram from "./Diagram";
 
-const Job = ({ title, company, location, dates, color, results, diagram, points }) => (
+const Job = ({ id, title, company, location, dates, color, results, diagram, points }) => (
   <li
+    id={id}
     style={{ "--job": `var(--${color})` }}
-    className="group relative grid gap-x-12 gap-y-5 pb-14 pl-9 last:pb-0 lg:grid-cols-[17rem_1fr]"
+    className="group relative grid scroll-mt-8 gap-x-12 gap-y-5 pb-14 pl-9 last:pb-0 lg:grid-cols-[17rem_1fr]"
   >
     <span
       aria-hidden="true"
@@ -38,7 +39,7 @@ const Job = ({ title, company, location, dates, color, results, diagram, points 
           <li key={point}>{point}</li>
         ))}
       </ul>
-      {diagram && <Diagram steps={diagram} className="mt-6" />}
+      {diagram && <Diagram steps={diagram} className="mt-6 !text-[var(--job)]" />}
     </div>
   </li>
 );

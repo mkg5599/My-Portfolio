@@ -4,11 +4,11 @@ import Diagram from "./Diagram";
 const linkClass =
   "inline-block py-1 font-semibold text-accent underline underline-offset-4 hover:decoration-2";
 
-// Projects with a screenshot take the full width. The others show their diagram.
-const ProjectItem = ({ title, description, tech, image, diagram, live, code }) => (
+// The featured project takes the full width. Projects without a screenshot show their diagram.
+const ProjectItem = ({ title, description, tech, image, diagram, live, code, featured }) => (
   <li
     className={
-      image
+      featured
         ? "grid items-center gap-x-12 gap-y-5 md:col-span-2 md:grid-cols-[1.25fr_1fr]"
         : "flex flex-col gap-5"
     }
@@ -20,7 +20,9 @@ const ProjectItem = ({ title, description, tech, image, diagram, live, code }) =
         width={1280}
         height={720}
         sizes="(min-width: 768px) 640px, 100vw"
-        className="w-full rounded border border-line"
+        className={`w-full rounded border border-line object-cover object-left-top ${
+          featured ? "" : "aspect-[16/9]"
+        }`}
       />
     ) : (
       <Diagram steps={diagram} className="sm:h-44" />
