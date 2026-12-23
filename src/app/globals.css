@@ -4,10 +4,76 @@
 
 :root {
   color-scheme: light dark;
+  --page: #ffffff;
+  --ink: #14264f;
+  --muted: #45598a;
+  --line: #c5d1ee;
+  --panel: #eef3ff;
+  --node: #ffffff;
+  --accent: #1a43bf;
+  --hero: #1a43bf;
+  --teal: #0b7a75;
+  --pink: #b4408f;
+  --orange: #d9480f;
+  --gold: #8a6100;
+  --blue: #3b4cca;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #0c1530;
+    --ink: #e6ecfb;
+    --muted: #a5b4d8;
+    --line: #2a3a68;
+    --panel: #131f43;
+    --node: #0c1530;
+    --accent: #8fb0ff;
+    --hero: #16379e;
+    --teal: #3fbdb5;
+    --pink: #e07fc0;
+    --orange: #ff8a55;
+    --gold: #d9ab3f;
+    --blue: #8c9bff;
+  }
+}
+
+.wide {
+  font-stretch: 112%;
+}
+
+.blueprint {
+  background-image: linear-gradient(#ffffff12 1px, transparent 1px),
+    linear-gradient(90deg, #ffffff12 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* A request travelling through the hero diagram. */
+.packet {
+  opacity: 0;
 }
 
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
+  }
+
+  .packet {
+    animation: travel 6s ease-in-out infinite;
+  }
+}
+
+@keyframes travel {
+  0% {
+    offset-distance: 0%;
+    opacity: 0;
+  }
+  8%,
+  72% {
+    opacity: 1;
+  }
+  80%,
+  100% {
+    offset-distance: 100%;
+    opacity: 0;
   }
 }

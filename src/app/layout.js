@@ -1,7 +1,8 @@
 import './globals.css'
-import { Inter } from 'next/font/google'
+import { Archivo, DM_Mono } from 'next/font/google'
 
-const inter = Inter({ subsets: ['latin'] })
+const archivo = Archivo({ subsets: ['latin'], axes: ['wdth'], variable: '--font-archivo' })
+const dmMono = DM_Mono({ subsets: ['latin'], weight: '400', variable: '--font-dm-mono' })
 
 const title = 'Manoj Kumar Gummadi | Portfolio'
 const description =
@@ -23,8 +24,8 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
-      <body className={`${inter.className} bg-white text-neutral-900 antialiased dark:bg-neutral-950 dark:text-neutral-100`}>{children}</body>
+    <html lang="en" className={`${archivo.variable} ${dmMono.variable}`}>
+      <body className="bg-page font-sans text-ink antialiased">{children}</body>
     </html>
   )
 }

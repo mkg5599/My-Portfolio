@@ -3,27 +3,36 @@
 export const profile = {
   name: "Manoj Kumar Gummadi",
   title: "Software Engineer, Data & AI",
+  headline: "I design and build the systems behind web, mobile and AI products.",
   intro:
-    "I build full-stack web and mobile applications, backend services and AI tools. I work at Amorphyx on data infrastructure and internal AI tooling for semiconductor R&D, and I hold a master's in computer science from Oregon State University.",
+    "I build data and AI tools for semiconductor R&D at Amorphyx. Before that, I led a team of 15 engineers on a rental platform with more than 1M users.",
   email: "manojgummadik@gmail.com",
   github: "https://github.com/mkg5599",
   linkedin: "https://www.linkedin.com/in/manoj-kumar-gummadi/",
   resume: "/Manoj_Gummadi_Resume.pdf",
 };
 
+// "results" are the figures shown beside a job, and "diagram" is the system it describes:
+// each inner list is one step, drawn from left to right.
 export const experience = [
   {
     title: "Software Engineer, Data & AI",
     company: "Amorphyx",
     location: "Corvallis, Oregon",
     dates: "Jul 2025 – Present",
+    color: "teal",
+    results: [
+      { value: "60%", label: "less manual data entry" },
+      { value: "40%", label: "less manual review" },
+      { value: "35%", label: "faster page loads" },
+    ],
+    diagram: [["Lab data"], ["Python ETL"], ["PostgreSQL"], ["FastAPI"], ["React panels"]],
     points: [
       "Joined as an intern and moved to full-time after graduating in December 2025. I own internal R&D tools from scoping with lab engineers through to launch.",
-      "Build React and TypeScript admin panels on FastAPI services, which cut manual review effort by 40%.",
+      "Build React and TypeScript admin panels on FastAPI services that validate and ingest experiment data.",
       "Designed normalized PostgreSQL schemas that support nearly 100K records per experiment, with Pydantic validation.",
-      "Automated ETL pipelines with Python, pandas and Google Apps Script, cutting manual data entry by 60%.",
+      "Automated ETL pipelines with Python, pandas and Google Apps Script.",
       "Built a RAG model that suggests data to lab engineers, and a PyQt6 desktop app that runs test scripts and plots the results.",
-      "Improved page load time by 35% with query optimization, code splitting and lazy loading.",
     ],
   },
   {
@@ -31,6 +40,7 @@ export const experience = [
     company: "Handshake AI",
     location: "Remote",
     dates: "Jan 2026 – Sep 2026",
+    color: "pink",
     points: [
       "Wrote and reviewed Python, JavaScript and TypeScript code used to train and evaluate AI models.",
       "Ranked model responses for accuracy, safety and reasoning, with written justifications, and wrote red-team prompts.",
@@ -41,10 +51,17 @@ export const experience = [
     company: "Oregon State University",
     location: "Corvallis, Oregon",
     dates: "Sep 2023 – Dec 2025",
+    color: "orange",
+    results: [
+      { value: "1,000+", label: "SpeedScore users" },
+      { value: "1,000+", label: "chatbot queries a day" },
+      { value: "40%", label: "better Core Web Vitals" },
+    ],
+    diagram: [["Customer question"], ["LangChain chatbot"], ["Pinecone search"]],
     points: [
-      "Shipped SpeedScore, a web and mobile app for speedgolfers, to more than 1,000 users.",
-      "Built a customer-support RAG chatbot with LangChain and Pinecone that answered over 1,000 queries a day, with safeguards for personal data.",
-      "Improved Core Web Vitals scores by 40% and added end-to-end tests with Jest and Playwright.",
+      "Shipped SpeedScore, a web and mobile app for speedgolfers.",
+      "Built a customer-support RAG chatbot with LangChain and Pinecone, with safeguards for personal data.",
+      "Designed REST APIs with authentication and role-based access, and added end-to-end tests with Jest and Playwright.",
       "Rebuilt the OSU Outdoor School Salesforce app with Lightning Web Components and Apex.",
     ],
   },
@@ -53,6 +70,7 @@ export const experience = [
     company: "Oregon State University",
     location: "Corvallis, Oregon",
     dates: "Dec 2024 – Dec 2025",
+    color: "gold",
     points: [
       "Supported Introduction to Databases and Human-Computer Interaction: held office hours, graded projects and helped students with SQL and ER modeling.",
     ],
@@ -62,10 +80,17 @@ export const experience = [
     company: "Q3 Technologies",
     location: "Gurugram, India",
     dates: "Nov 2020 – Aug 2023",
+    color: "blue",
+    results: [
+      { value: "1M+", label: "platform users" },
+      { value: "99.9%", label: "uptime" },
+      { value: "30%", label: "lower API latency" },
+    ],
+    diagram: [["Web", "Mobile"], ["NGINX"], ["Services on AWS EKS"], ["PostgreSQL", "Redis"]],
     points: [
-      "Led an Agile team of 15 engineers building Freedo Rental Services for web and mobile, a platform serving more than 1M users.",
-      "Designed backend services with Node.js, Spring Boot, GraphQL, PostgreSQL and Redis, cutting API latency by 30%.",
-      "Deployed Dockerized microservices on AWS EKS with GitLab CI/CD and NGINX, sustaining 99.9% uptime.",
+      "Led an Agile team of 15 engineers building Freedo Rental Services for web and mobile.",
+      "Designed backend services with Node.js, Spring Boot, GraphQL, PostgreSQL and Redis.",
+      "Deployed Dockerized microservices on AWS EKS with GitLab CI/CD and NGINX.",
       "Built a shared React and React Native component library that cut front-end rework by 25%.",
       "Mentored 5 engineers and ran code reviews.",
     ],
@@ -87,8 +112,8 @@ export const projects = [
     title: "SpeedScore",
     description:
       "An app for speedgolfers to log rounds hole by hole, explore course maps and follow other players. I contributed to the MERN web app, then built the iOS and Android app for my master's project, with biometric login and offline request queueing.",
+    diagram: [["iOS", "Android", "Web"], ["Express API"], ["MongoDB"]],
     tech: ["React Native", "Expo", "TypeScript", "Redux Toolkit", "Node.js", "MongoDB"],
-    image: "/images/projects/speedscore.png",
     live: "https://www.speedscore.org/",
     code: "https://github.com/mkg5599/SpeedScore",
   },
@@ -96,8 +121,8 @@ export const projects = [
     title: "Freedo Rental Services",
     description:
       "A two-wheeler rental platform for India with a website, a mobile app and an admin interface, including location tracking and secure payments. I led the team of 15 that built it at Q3 Technologies. The app has passed 1M downloads on the Play Store.",
+    diagram: [["Website", "Mobile app", "Admin"], ["Node.js API"], ["PostgreSQL"]],
     tech: ["React", "Redux", "Node.js", "Express", "PostgreSQL", "AWS"],
-    image: "/images/projects/freedo.png",
     live: "https://freedo.rentals/",
     code: "https://github.com/mkg5599/Freedo-Rental-Services",
   },
@@ -105,6 +130,7 @@ export const projects = [
     title: "NextStep",
     description:
       "A professional networking app for iOS and Android, inspired by LinkedIn. It has a feed with likes and comments, profiles, real-time chat, notifications and offline caching.",
+    diagram: [["iOS", "Android"], ["React Query cache"], ["Firebase"]],
     tech: ["React Native", "Expo", "TypeScript", "Redux Toolkit", "Firebase", "React Query"],
     code: "https://github.com/mkg5599/NextStep",
   },
@@ -112,6 +138,7 @@ export const projects = [
     title: "Hybrid Recommendation System",
     description:
       "A product recommender for Amazon fashion data that combines text similarity (TF-IDF and Word2Vec), image similarity (VGG-16) and collaborative filtering on ratings.",
+    diagram: [["Text", "Images", "Ratings"], ["Similarity models"], ["Ranked products"]],
     tech: ["Python", "TensorFlow", "Keras", "scikit-learn", "NLTK"],
     code: "https://github.com/mkg5599/Hybrid-Recommendation-System",
   },
@@ -119,6 +146,7 @@ export const projects = [
     title: "Machine Learning Projects",
     description:
       "Four studies: housing price prediction, sentiment analysis, document classification and binary classification. They compare perceptron, k-NN, logistic, Lasso and Ridge models, with feature engineering and hyperparameter tuning.",
+    diagram: [["Text", "Housing data"], ["Feature engineering"], ["Trained models"]],
     tech: ["Python", "scikit-learn", "pandas", "Word2Vec"],
     code: "https://github.com/mkg5599/Machine-Learning-Projects",
   },
@@ -126,6 +154,7 @@ export const projects = [
     title: "3D Traffic Simulation",
     description:
       "A real-time 3D traffic simulation in C++ and OpenGL. Vehicles follow lane rules and traffic lights that run on a timer or from the keyboard. The repository also holds my other computer graphics coursework, including GLSL shaders.",
+    diagram: [["Timer", "Keyboard"], ["Traffic lights"], ["Vehicles"]],
     tech: ["C++", "OpenGL", "GLSL"],
     code: "https://github.com/mkg5599/ComputerGraphics",
   },

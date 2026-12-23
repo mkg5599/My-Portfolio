@@ -1,9 +1,6 @@
 const Section = ({ id, title, children }) => (
-  <section
-    id={id}
-    className="scroll-mt-4 border-t border-neutral-200 py-12 dark:border-neutral-800"
-  >
-    <h2 className="mb-8 text-2xl font-semibold">{title}</h2>
+  <section id={id} className="scroll-mt-4 pt-20">
+    <h2 className="wide mb-10 text-3xl font-semibold tracking-tight sm:text-4xl">{title}</h2>
     {children}
   </section>
 );

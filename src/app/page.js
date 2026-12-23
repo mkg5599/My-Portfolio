@@ -1,4 +1,7 @@
+import Arrowheads from "./components/Arrowheads";
 import Header from "./components/Header";
+import HeroDiagram from "./components/HeroDiagram";
+import Job from "./components/Job";
 import ProjectItem from "./components/ProjectItem";
 import Section from "./components/Section";
 import {
@@ -10,60 +13,60 @@ import {
   skills,
 } from "./content";
 
-const muted = "text-neutral-600 dark:text-neutral-400";
+const container = "mx-auto max-w-[77rem] px-5 sm:px-8";
+const row = "gap-x-12 py-2.5 lg:grid lg:grid-cols-[17rem_1fr]";
 
 export default function Home() {
   return (
     <div id="top">
-      <Header />
-      <main className="mx-auto max-w-3xl px-6">
-        <section className="pb-16 pt-12 sm:pt-20">
-          <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">
-            {profile.name}
-          </h1>
-          <p className={`mt-3 text-xl ${muted}`}>{profile.title}</p>
-          <p className="mt-6 max-w-2xl text-lg text-neutral-700 dark:text-neutral-300">
-            {profile.intro}
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <a
-              href={`mailto:${profile.email}`}
-              className="rounded-md bg-blue-700 px-5 py-2.5 font-medium text-white hover:bg-blue-800"
-            >
-              Email me
-            </a>
-            <a
-              href={profile.resume}
-              className="rounded-md border border-neutral-300 px-5 py-2.5 font-medium hover:border-neutral-500 dark:border-neutral-700 dark:hover:border-neutral-500"
-            >
-              View resume
-            </a>
+      <Arrowheads />
+      <div className="blueprint bg-hero text-white">
+        <div className={container}>
+          <Header />
+          <div className="grid items-center gap-x-14 gap-y-12 pb-16 pt-6 lg:grid-cols-[1fr_1.05fr] lg:pb-24 lg:pt-14">
+            <div>
+              <h1 className="wide text-[2.3rem] font-semibold leading-[1.07] tracking-tight sm:text-5xl xl:text-[3.4rem]">
+                {profile.headline}
+              </h1>
+              <p className="mt-6 max-w-[46ch] text-lg text-[#dfe8ff]">{profile.intro}</p>
+              <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3 sm:gap-x-7">
+                <a
+                  href={`mailto:${profile.email}`}
+                  className="rounded bg-white px-5 py-3 sm:px-6 font-semibold text-[#1a43bf] hover:bg-[#dfe8ff]"
+                >
+                  Email me
+                </a>
+                {[
+                  { label: "View resume", href: profile.resume },
+                  { label: "GitHub", href: profile.github },
+                  { label: "LinkedIn", href: profile.linkedin },
+                ].map(({ label, href }) => (
+                  <a
+                    key={href}
+                    href={href}
+                    className="py-2 underline underline-offset-4 hover:decoration-2"
+                  >
+                    {label}
+                  </a>
+                ))}
+              </div>
+            </div>
+            <HeroDiagram />
           </div>
-        </section>
+        </div>
+      </div>
 
+      <main className={`${container} pb-20`}>
         <Section id="experience" title="Experience">
-          <ol className="space-y-10">
+          <ol>
             {experience.map((job) => (
-              <li key={`${job.company} ${job.title}`}>
-                <div className="flex flex-col justify-between gap-x-6 sm:flex-row sm:items-baseline">
-                  <h3 className="font-semibold">{job.title}</h3>
-                  <p className={`shrink-0 text-sm ${muted}`}>{job.dates}</p>
-                </div>
-                <p className={muted}>
-                  {job.company}, {job.location}
-                </p>
-                <ul className="mt-3 list-disc space-y-1.5 pl-5 text-neutral-700 marker:text-neutral-400 dark:text-neutral-300">
-                  {job.points.map((point) => (
-                    <li key={point}>{point}</li>
-                  ))}
-                </ul>
-              </li>
+              <Job key={`${job.company} ${job.title}`} {...job} />
             ))}
           </ol>
         </Section>
 
         <Section id="projects" title="Projects">
-          <ul className="space-y-10">
+          <ul className="grid gap-x-12 gap-y-14 md:grid-cols-2">
             {projects.map((project) => (
               <ProjectItem key={project.title} {...project} />
             ))}
@@ -71,58 +74,48 @@ export default function Home() {
         </Section>
 
         <Section id="skills" title="Skills">
-          <dl className="space-y-4">
+          <dl>
             {skills.map(({ group, items }) => (
-              <div key={group} className="sm:grid sm:grid-cols-[12rem_1fr] sm:gap-6">
-                <dt className="font-medium">{group}</dt>
-                <dd className="text-neutral-700 dark:text-neutral-300">{items}</dd>
+              <div key={group} className={row}>
+                <dt className="font-semibold">{group}</dt>
+                <dd>{items}</dd>
               </div>
             ))}
           </dl>
         </Section>
 
         <Section id="education" title="Education and certifications">
-          <ul className="space-y-6">
+          <ul>
             {education.map((item) => (
-              <li key={item.school}>
-                <div className="flex flex-col justify-between gap-x-6 sm:flex-row sm:items-baseline">
+              <li key={item.school} className={row}>
+                <p className="font-mono text-sm leading-6 text-muted">{item.dates}</p>
+                <div>
                   <h3 className="font-semibold">{item.school}</h3>
-                  <p className={`shrink-0 text-sm ${muted}`}>{item.dates}</p>
+                  <p>
+                    {item.degree}, {item.detail}
+                  </p>
                 </div>
-                <p className="text-neutral-700 dark:text-neutral-300">
-                  {item.degree}, {item.detail}
-                </p>
               </li>
             ))}
             {certifications.map((item) => (
-              <li
-                key={item.name}
-                className="flex flex-col justify-between gap-x-6 sm:flex-row sm:items-baseline"
-              >
+              <li key={item.name} className={row}>
+                <p className="font-mono text-sm leading-6 text-muted">{item.detail}</p>
                 <h3 className="font-semibold">{item.name}</h3>
-                <p className={`shrink-0 text-sm ${muted}`}>{item.detail}</p>
               </li>
             ))}
           </ul>
         </Section>
 
         <Section id="contact" title="Contact">
-          <p className="text-neutral-700 dark:text-neutral-300">
-            Have a question or want to say hi? Email is the best way to reach me.
+          <p>Have a question or want to say hi? Email is the best way to reach me.</p>
+          <p className="mt-3">
+            <a
+              href={`mailto:${profile.email}`}
+              className="inline-block break-all py-1 text-xl font-semibold text-accent underline underline-offset-4 hover:decoration-2 sm:text-2xl"
+            >
+              {profile.email}
+            </a>
           </p>
-          <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-1 font-medium text-blue-700 dark:text-blue-400">
-            {[
-              { label: profile.email, href: `mailto:${profile.email}` },
-              { label: "LinkedIn", href: profile.linkedin },
-              { label: "GitHub", href: profile.github },
-            ].map(({ label, href }) => (
-              <li key={href}>
-                <a href={href} className="inline-block py-1 underline-offset-4 hover:underline">
-                  {label}
-                </a>
-              </li>
-            ))}
-          </ul>
         </Section>
       </main>
     </div>
